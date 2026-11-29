@@ -1,1 +1,688 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{times}
+\usepackage{graphicx}
+\usepackage{amssymb}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{soul}
+\usepackage{titlesec}
+\usepackage{listings}
+\usepackage{float}
+% ============================================================
+%                         HTML CODE STYLE
+% ============================================================
+\definecolor{codegreen}{rgb}{0,0.45,0}
+\definecolor{codegray}{rgb}{0.45,0.45,0.45}
+\definecolor{codeblue}{rgb}{0,0,0.7}
+\definecolor{backcolour}{rgb}{0.96,0.96,0.96}
 
+\lstdefinestyle{htmlstyle}{
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{codeblue},
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codeblue},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false,
+    breaklines=true,
+    captionpos=b,
+    keepspaces=true,
+    numbers=left,
+    numbersep=8pt,
+    showspaces=false,
+    showstringspaces=false,
+    showtabs=false,
+    tabsize=2,
+    frame=single,
+    rulecolor=\color{black},
+    xleftmargin=2em,
+    framexleftmargin=2em
+}
+
+\lstset{style=htmlstyle}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+
+\begin{document}
+
+% ============================================================
+%                         COVER PAGE
+% ============================================================
+
+\begin{center}
+    {\itshape\small Heaven's Light is Our Guide}\\[10pt]
+    \vspace{\baselineskip}
+    {\Large\bfseries Rajshahi University of Engineering \& Technology}\\[2pt]
+    {\bfseries Department of Electronics \& Telecommunication Engineering}
+
+    \vspace{10pt}
+    \vspace{\baselineskip}
+
+    % ---------- LOGO SLOT ----------
+    \includegraphics[width=0.22\textwidth]{ruet_logo.png}
+
+    \vspace{4pt}
+    \vspace{\baselineskip}
+
+    {\Large\bfseries CSE 3154: Web Programming}\\[-2pt]
+    \rule{\textwidth}{1.2pt}\\[6pt]
+
+    \vspace{\baselineskip}
+
+    {\Large\bfseries Experiment No. 02 }\\[-2pt]
+
+    \vspace{6pt}
+\end{center}
+
+\begin{center}
+    \begin{minipage}{0.92\textwidth}
+        \centering
+        {\large\bfseries Experiment Name:}Designing Structured Web Pages Using HTML5: Student Profile Page, Multi-Page Portfolio Skeleton, and Product Catalogue.
+        \vspace{\baselineskip}
+    \end{minipage}
+
+    \vspace{\baselineskip}
+    \vspace{2pt}
+    \rule{\textwidth}{1.2pt}
+\end{center}
+
+\vspace{6pt}
+
+\noindent
+\begin{tabularx}{\textwidth}{@{}X r@{}}
+    {\bfseries Submitted by:} & {\bfseries Submitted to:} \\[10pt]
+    MST. TAPOSHI RABEYA & Md. Rakibul Islam \\
+    Roll: 2304014 & Lecturer \\
+    Session: 2023-24 & Dept. of ETE, RUET \\
+\end{tabularx}
+
+\vspace{10pt}
+\vspace{\baselineskip}
+
+\begin{center}
+    {\bfseries Date of Experiment: \quad 23 \quad / 11\quad / \quad 2026}\\
+    {\bfseries Date of Submission: \quad 30 \quad / 11\quad / \quad 2026}
+\end{center}
+
+\vspace{-2pt}
+\noindent\rule{\textwidth}{1.2pt}
+
+\vspace{8pt}
+
+\noindent
+\begin{tabularx}{\textwidth}{@{}X X X@{}}
+    \textbf{\underline{Report}} &
+    \centering\textbf{(Teacher's section)} &
+    \textbf{\underline{Viva}} \\[4pt]
+
+    $\square$\hspace{6pt}Excellent & &
+    $\square$\hspace{6pt}Excellent \\[3pt]
+
+    $\square$\hspace{6pt}Very Good & &
+    $\square$\hspace{6pt}Very Good \\[3pt]
+
+    $\square$\hspace{6pt}Good &
+    \centering\rule{4cm}{0.4pt} &
+    $\square$\hspace{6pt}Good \\[3pt]
+
+    $\square$\hspace{6pt}Average & &
+    $\square$\hspace{6pt}Average \\[3pt]
+
+    $\square$\hspace{6pt}Poor &
+    \centering Signature &
+    $\square$\hspace{6pt}Poor \\
+\end{tabularx}
+
+% ============================================================
+%                    MAIN REPORT - PAGE 2
+% ============================================================
+
+\newpage
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.3em}
+\linespread{1.1}\selectfont
+
+\titlespacing*{\section}{0pt}{1.2em}{0.5em}
+\titlespacing*{\subsection}{0pt}{0.8em}{0.3em}
+\titlespacing*{\subsubsection}{0pt}{0.6em}{0.2em}
+
+\renewcommand{\thesubsection}{\arabic{subsection}}
+\renewcommand{\thesubsubsection}{\thesubsection.\arabic{subsubsection}}
+\renewcommand{\thefigure}{\arabic{figure}}
+
+\textbf{Experiment No:02}
+
+\textbf{Experiment Name:} Designing Structured Web Pages Using HTML5: Student Profile Page,
+Multi-Page Portfolio Skeleton, and Product Catalogue.
+
+% ============================================================
+%                         OBJECTIVES
+% ============================================================
+
+\subsection{Objectives}
+
+The objectives of this experiment are:
+
+\begin{itemize}
+    \item To understand the basic structure of HTML5 documents and create webpages using headings, paragraphs, lists, hyperlinks, images, and other basic HTML elements.
+    \item To organize multiple HTML pages using relative links, navigation, fragment links, and appropriate folders for webpage resources such as images.
+    \item To use different types of HTML lists and description lists to present structured information, and validate HTML documents to identify basic errors during testing.
+    \item To organize and maintain the completed HTML files and resources in the GitHub repository.
+\end{itemize}
+
+% ============================================================
+%                           THEORY
+% ============================================================
+
+\subsection{Theory}
+
+\subsubsection*{HTML}
+
+HTML (HyperText Markup Language) is the standard markup language used to structure webpage content. It uses elements and tags for headings, paragraphs, lists, images, hyperlinks, and other content. A basic HTML document contains \texttt{<!DOCTYPE html>}, \texttt{<html>}, \texttt{<head>}, and \texttt{<body>} sections.
+
+\subsubsection*{HTML Elements, Attributes, and Lists}
+
+HTML elements are defined using tags, while attributes provide additional information, such as the \texttt{src} and \texttt{alt} attributes of \texttt{<img>}. Headings use \texttt{<h1>}--\texttt{<h6>} and paragraphs use \texttt{<p>}. Lists can be ordered (\texttt{<ol>}), unordered (\texttt{<ul>}), or descriptive using \texttt{<dl>}, \texttt{<dt>}, and \texttt{<dd>}. List items are defined with \texttt{<li>} and lists may be nested.
+
+\subsubsection*{Links, Images, and Navigation}
+
+The \texttt{<a>} element creates hyperlinks using the \texttt{href} attribute. Relative paths allow HTML files and resources such as images to be organized within project folders. Images are inserted using \texttt{<img>} with attributes such as \texttt{src} and \texttt{alt}. Fragment links use an element's \texttt{id} with the \texttt{\#} symbol to navigate to specific locations within a webpage.
+
+\subsubsection*{HTML Validation}
+
+HTML validation checks whether a document follows standard HTML rules. Validators can identify incorrect tags, missing attributes, invalid nesting, and other structural errors. Validation and testing help ensure that webpages are correctly structured before submission or publication.
+
+% ============================================================
+%                     PROBLEM STATEMENT
+% ============================================================
+
+\subsection{Problem Statement}
+
+\subsubsection*{Task 1}
+
+Create a personal profile webpage using HTML5. The page should contain personal information, an ``About Me'' section, education and hobbies using appropriate lists, links to GitHub, RUET and email, an image, and a footer. The page should use proper indentation, comments, and basic HTML structure.
+
+\subsubsection*{Task 2}
+
+Create a three-page personal website consisting of Home, Projects, and Contact pages. The pages should contain relative navigation, personal introduction, skills, project information with images and technology lists, contact information, and appropriate links between the pages.
+
+\subsubsection*{Task 3}
+
+Create a product catalogue webpage named TechZone. The page should contain a table of contents, four product sections, product images, prices, specifications, key features with nested lists, fragment navigation, and ordering instructions. The page should also contain a footer and be validated using the W3C HTML validator.
+
+% ============================================================
+%                         TASK 1
+% ============================================================
+
+\subsubsection{Task 1}
+
+\textbf{Source Code}
+
+The HTML source code developed for Task 1 is given below.
+
+\begin{lstlisting}[style=htmlstyle, caption={Task 1: Personal Profile Page}]
+<!DOCTYPE html><html lang="en">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Taposhi Rabeya | Student Profile</title>
+</head>
+<body>
+<!-- Student profile heading and photo -->
+    <h1>Taposhi Rabeya</h1>
+<img src="images/Profile.jpg" alt="Photo of Taposhi Rabeya"
+width="200">
+<p>Department of Electronics and Telecommunication Engineering (ETE),RUET. Roll: <strong>2304014</strong></p>
+<!-- Personal Information -->
+<section>
+<h2>Personal Information</h2><ul>
+            <li><strong>Full Name:</strong> Taposhi Rabeya</li>
+            <li><strong>Hometown:</strong> Kushtia, Khulna, Bangladesh</li>
+            <li><strong>Date of Birth:</strong>October 2, 2006</li>
+            <li><strong>Age:</strong> 20 years</li>
+            <li><strong>Current Institution:</strong> Rajshahi University of Engineering &amp; Technology(RUET)</li>
+            <li><strong>Department:</strong> Electronics and Telecommunication Engineering(ETE)</li>
+            <li><strong>Roll No:</strong> 2304014</li>
+        </ul></section>
+<!-- About Me section -->
+<section>
+<h2>About Me</h2><p>I am a student of Electronics and Telecommunication Engineering
+at Rajshahi University of Engineering &amp; Technology. My
+academic interests include programming, electronics,communication systems, and web technologies. I prefer learning through a combination of theoretical study and practical experimentation.</p>
+<p>My approach to technical problems is generally based on
+understanding the underlying concept first, breaking a problem
+into smaller parts, and then examining how the individual parts
+are connected. When working on a problem, I tend to compare
+possible approaches, identify constraints, and use testing or
+observation to determine whether a solution works as expected.
+This approach helps me work systematically rather than relying
+only on trial and error.</p>
+<p>I am developing skills in programming, web development,
+electronics, circuit design, MATLAB, database systems, and
+technical problem solving. I am also interested in learning
+unfamiliar technologies and applying them in academic and practical projects.</p></section>
+<!-- Skills section -->
+<section><h2>Skills and Capabilities</h2>
+<ul>
+<li>Programming and problem solving
+<ul><li>C Programming</li><li>Basic algorithmic thinking</li></ul></li>
+<li>Web Technologies
+<ul><li>HTML</li><li>Basic CSS</li><li>Webpage structure and navigation</li></ul></li>
+<li>Technical Tools
+<ul><li>MATLAB</li><li>MySQL</li><li>GitHub</li><li>EasyEDA</li></ul>
+</li>
+<li>Electronics
+<ul><li>Basic circuit analysis</li><li>Analog circuits</li><li>Communication systems</li><li>Basic PCB design</li></ul></li>
+<li>Technical Communication
+<ul><li>Technical documentation</li><li>Report preparation</li><li>Presenting technical work</li></ul></li> </ul>
+</section>
+<!-- Areas of Interest -->
+<section><h2>Areas of Interest</h2>
+<ul><li>Electronics and communication systems</li><li>Web development</li><li>Programming and software-based problem solving</li><li>Computer and database technologies</li><li>Practical engineering projects</li><li>Exploring emerging technical concepts</li></ul></section>
+<!-- Education section -->
+<section><h2>Education</h2>
+<ol><li>B.Sc. in Electronics and Telecommunication Engineering, RUET</li><li>HSC, Kushtia Govt. College, Kushtia, HSC-23</li><li>SSC, Kushtia Govt. High School, Kushtia, SSC-21</li></ol></section>
+<!-- Academic and Technical Activities -->
+<section><h2>Academic and Technical Activities</h2>
+<ul><li>Web programming and HTML-based webpage development</li><li>RF circuit and video transmission project work</li><li>Database-related academic exercises using MySQL</li><li>MATLAB-based numerical and engineering problem solving</li><li>PCB design and circuit development using EasyEDA</li></ul>
+</section>
+<!-- Hobbies section -->
+<section><h2>Hobbies and Interests</h2>
+<ul><li>Programming and web development</li><li>Electronics and circuit projects
+<ul><li>Analog circuits</li><li>Communication systems</li></ul>
+</li><li>Reading</li><li>Exploring new ideas and concepts</li><li>Travelling</li></ul>
+</section>
+<!-- Links section -->
+<section><h2>Links</h2>
+<ul><li><a href="https://github.com/"
+                  target="_blank"
+                   rel="noopener noreferrer">GitHub Profile</a></li>
+<li><a href="https://www.ruet.ac.bd/"
+                   target="_blank"
+                   rel="noopener noreferrer">RUET Website</a></li>
+<li><a href="https://www.facebook.com/"
+                   target="_blank"
+                   rel="noopener noreferrer">Facebook Profile</a></li>
+<li><a href="mailto:your-email@example.com">Email Me</a></li></ul>
+</section>
+<!-- Footer -->
+<footer><p>&copy; 2026 Taposhi Rabeya</p></footer>
+</body></html>
+\end{lstlisting}
+
+\textbf{Output}
+\begin{figure}[H]
+    \centering
+    \IfFileExists{Task1Output.png}{
+        \includegraphics[width=0.5\textwidth]{Task1Output.png}
+    }{
+        \fbox{
+            \parbox[c][7cm][c]{0.85\textwidth}{
+                \centering
+                \textbf{Task 1 Output}\\[8pt]
+                Insert the screenshot of the Task 1 webpage here.
+            }
+        }
+    }
+    \caption{Output of Task 1 personal profile webpage}
+    \label{fig:task1-output}
+\end{figure}
+
+% ============================================================
+%                         TASK 2
+% ============================================================
+
+\subsubsection{Task 2}
+
+\textbf{Source Code}
+
+Task 2 consists of three HTML pages. The source code of the Home, Projects, and Contact pages is given below.
+
+\begin{lstlisting}[style=htmlstyle, caption={Task 2: Home Page -- index.html}]
+<!DOCTYPE html><html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taposhi Rabeya | Home</title></head>
+<body>
+<!-- Navigation -->
+<nav><p><strong>Home</strong> |<a href="projects.html">Projects</a> |<a href="contact.html">Contact</a></p></nav>
+<!-- Home introduction -->
+<main><h1>Taposhi Rabeya</h1>
+<p><em>ETE student interested in technology, electronics,and web development.</em></p>
+<img src="images/Profile.jpg" alt="Photo of Taposhi Rabeya" width="300">
+<p>I am an Electronics and Telecommunication Engineering student at RUET. I enjoy combining programming and electronics knowledge to build practical academic projects and learn new technologies</p>
+<!-- Skills section -->
+<h2>Skills</h2>
+<ul><li>Programming
+<ul><li>C</li><li>C++</li><li>MATLAB</li><li>HTML</li><li>MySQL</li></ul></li>
+<li>Tools
+<ul><li>MATLAB</li><li>Simulink</li><li>Git</li></ul></li></ul>
+</main>
+<hr>
+<!-- Footer -->
+<footer><p>&copy; 2026 Taposhi Rabeya</p></footer>
+</body></html>
+\end{lstlisting}
+
+\begin{lstlisting}[style=htmlstyle, caption={Task 2: Projects Page -- projects.html}]
+<!DOCTYPE html><html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Taposhi Rabeya | Projects</title></head>
+<body><!-- Navigation -->
+<nav><p><a href="index.html">Home</a> |<strong>Projects</strong> |<a href="contact.html">Contact</a></p></nav>
+<!-- Projects section --><main><h1>My Projects</h1>
+<!-- Project 1 --><section>
+<h2>C Mini Project</h2>
+<img src="images/c-mini-project.png" alt="C programming mini project" width="300">
+<p>A small academic project developed to practise structured programming, input handling,conditional logic, loops, and functions in C.</p>
+<h3>Technologies used</h3>
+<ul><li>C++</li><li>GCC</li><li>Code editor</li></ul>
+<p><a href="https://github.com/" target="_blank" rel="noopener noreferrer">View on GitHub</a></p>
+<p><a href="RollingDice.cpp" download>Download RollingDice.cpp</a></p>
+</section>
+<!-- Project 2 --><section><h2>RF Video Transmitter Circuit</h2>
+<img src="images/rf-video-transmitter.png" alt="RF video transmitter circuit project" width="300">
+<p>An academic electronics project involving an analog video input, an RF transmitter circuit, PCB implementation, and practical testing
+of the assembled circuit.</p>
+<h3>Technologies used</h3>
+<ul><li>Analog electronics</li><li>EasyEDA</li><li>PCB design</li><li>2N2222A transistor</li></ul>
+<p><a href="https://github.com/" target="_blank" rel="noopener noreferrer">View on GitHub</a></p>
+</section>
+<!-- Project 3 --><section>
+<h2>Web Programming Lab Work</h2>
+<img src="images/htmlPractice1.png" alt="HTML web programming lab work" width="300">
+<img src="images/htmlPractice2.png" alt="HTML lab work" width="300">
+<p>A collection of introductory web programming exercises covering HTML structure, links,lists, images, multi-page navigation,and in-page navigation.</p>
+<h3>Technologies used</h3>
+<ul><li>HTML5</li><li>Git</li><li>GitHub</li></ul>
+<p><a href="https://github.com/" target="_blank" rel="noopener noreferrer">View on GitHub</a></p>
+</section></main>
+<hr><!-- Footer -->
+<footer><p>&copy; 2026 Taposhi Rabeya</p></footer>
+</body></html>
+\end{lstlisting}
+
+\begin{lstlisting}[style=htmlstyle, caption={Task 2: Contact Page -- contact.html}]
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Taposhi Rabeya | Contact</title></head>
+<body>
+<!-- Navigation --><nav>
+<p><a href="index.html">Home</a> |<a href="projects.html">Projects</a> |<strong>Contact</strong></p></nav>
+<!-- Contact information --><main><h1>Contact Me</h1>
+<p>For academic or project-related communication,you can use the contact details below.</p>
+<dl><dt>Email</dt>
+<dd><a href="mailto:your-email@example.com">taposhirabeya321@gmail.com</a></dd>
+<dt>Phone</dt>
+<dd><a href="tel:+8801XXXXXXXXX">+8801616618261</a></dd>
+<dt>Address</dt>
+<dd>Rajshahi University of Engineering &amp; Technology,Rajshahi, Bangladesh</dd>
+<dt>Office hours</dt><dd>Sunday–Thursday, 9:00 AM–5:00 PM</dd></dl>
+<p><a href="index.html">Back to Home</a></p>
+</main>
+<hr><!-- Footer --><footer><p>&copy; 2026 Taposhi Rabeya</p></footer></body></html>
+\end{lstlisting}
+
+\textbf{Output}
+\begin{figure}[H]
+    \centering
+    \IfFileExists{Task2project.png}{
+        \includegraphics[width=0.6\textwidth]{Task2project.png}
+    }{
+        \fbox{
+            \parbox[c][6cm][c]{0.85\textwidth}{
+                \centering
+                \textbf{Task 2 Home Page Output}\\[8pt]
+                Insert the screenshot of the Home page here.
+            }
+        }
+    }
+    \caption{Output of Task 2 Home page}
+    \label{fig:task2-home}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \IfFileExists{Task2contact.png}{
+        \includegraphics[width=0.9\textwidth]{Task2contact.png}
+    }{
+        \fbox{
+            \parbox[c][6cm][c]{0.85\textwidth}{
+                \centering
+                \textbf{Task 2 Contact Page Output}\\[8pt]
+                Insert the screenshot of the Contact page here.
+            }
+        }
+    }
+    \caption{Output of Task 2 Contact page}
+    \label{fig:task2-contact}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \IfFileExists{Task2home.png}{
+        \includegraphics[width=0.9\textwidth]{Task2home.png}
+    }{
+        \fbox{
+            \parbox[c][6cm][c]{0.85\textwidth}{
+                \centering
+                \textbf{Task 2 Projects Page Output}\\[8pt]
+                Insert the screenshot of the Projects page here.
+            }
+        }
+    }
+    \caption{Output of Task 2 Projects page}
+    \label{fig:task2-projects}
+\end{figure}
+
+% ============================================================
+%                         TASK 3
+% ============================================================
+
+\subsubsection{Task 3}
+
+\textbf{Source Code}
+
+The HTML source code developed for the TechZone product catalogue is given below.
+
+\begin{lstlisting}[style=htmlstyle, caption={Task 3: TechZone Product Catalogue -- catalog.html}]
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>TechZone | Product Catalogue</title></head>
+<body>
+<!-- Shop header and table of contents -->
+<header><h1 id="top">TechZone</h1>
+<p><em>Smart gadgets and everyday technology in Rajshahi</em></p>
+<h2>Table of Contents</h2>
+<ol><li><a href="#product-1">TechZone ProBook 15</a></li><li><a href="#product-2">TechZone X5 Smartphone</a></li><li><a href="#product-3">TechZone AirBuds Lite</a></li><li><a href="#product-4">TechZone PowerBank 20K</a></li><li><a href="#how-to-order">How to Order</a></li></ol></header>
+<!-- Product 1: Laptop --><section id="product-1">
+<h2>TechZone ProBook 15</h2>
+<img src="images/probook-15.png" alt="TechZone ProBook 15 laptop" width="400" height="250">
+<p>Price: <del>&#2547;85,000</del><strong>&#2547;79,500</strong></p>
+<h3>Specifications</h3>
+<dl><dt>Processor</dt><dd>Intel Core i5</dd><dt>RAM</dt><dd>8 GB DDR4</dd><dt>Storage</dt><dd>512 GB SSD</dd><dt>Display</dt><dd>15.6-inch Full HD</dd></dl>
+<p>Display area: approximately 1,350 cm<sup>2</sup>.</p>
+<h3>Key features</h3>
+<ul><li>Full HD display</li><li>Fast SSD storage
+<ul><li>Quick startup</li><li>Fast file access</li></ul>
+</li><li>Wi-Fi and Bluetooth connectivity</li></ul>
+<p><a href="#top">Back to top</a></p>
+</section>
+<!-- Product 2: Smartphone --><section id="product-2"><h2>TechZone X5 Smartphone</h2>
+<img src="images/x5-smartphone.png" alt="TechZone X5 smartphone"
+width="300" height="400">
+<p>Price: <del>&#2547;32,000</del><strong>&#2547;28,500</strong></p>
+<h3>Specifications</h3>
+<dl><dt>Processor</dt><dd>Octa-core processor</dd><dt>RAM</dt><dd>8 GB</dd><dt>Storage</dt><dd>128 GB</dd><dt>Battery</dt><dd>5,000 mAh</dd></dl>
+<p>Screen area: approximately 100 cm<sup>2</sup>.</p>
+<h3>Key features</h3>
+<ul><li>High-resolution display</li><li>Dual-camera system</li><li>Long-lasting battery
+<ul><li>Fast charging support</li><li>USB-C charging</li></ul>
+</li></ul>
+<p><a href="#top">Back to top</a></p>
+</section>
+<!-- Product 3: Wireless Earbuds -->
+<section id="product-3">
+<h2>TechZone AirBuds Lite</h2>
+<img src="images/airbuds-lite.png" alt="TechZone AirBuds Lite wireless earbuds" width="400" height="250">
+<p>Price: <del>&#2547;5,500</del><strong>&#2547;4,750</strong></p>
+<h3>Specifications</h3>
+<dl><dt>Connection</dt><dd>Bluetooth 5.3</dd><dt>Playback</dt><dd>Up to 6 hours</dd><dt>Charging case</dt><dd>Up to 24 hours total</dd><dt>Charging port</dt><dd>USB-C</dd></dl>
+<p>Compact case footprint: approximately 30 cm<sup>2</sup>.</p>
+<h3>Key features</h3>
+<ul><li>Wireless stereo sound</li><li>Lightweight design</li>
+<li>Touch controls
+<ul><li>Play or pause</li><li>Answer calls</li></ul></li></ul>
+<p><a href="#top">Back to top</a></p>
+</section>
+<!-- Product 4: Power Bank -->
+<section id="product-4">
+<h2>TechZone PowerBank 20K</h2>
+<img src="images/powerbank-20k.png" alt="TechZone 20,000 mAh power bank" width="400" height="250">
+<p>Price: <del>&#2547;4,000</del><strong>&#2547;3,450</strong></p>
+<h3>Specifications</h3>
+<dl><dt>Capacity</dt><dd>20,000 mAh</dd><dt>Input</dt><dd>USB-C</dd>
+<dt>Output</dt><dd>USB-A and USB-C</dd><dt>Power</dt><dd>22.5 W fast charging</dd></dl>
+<p>Rated energy: approximately 74 Wh.</p>
+<h3>Key features</h3>
+<ul><li>High capacity</li><li>Fast charging
+<ul><li>USB-C output</li><li>Multiple-device support</li></ul></li>
+<li>Compact travel-friendly body</li></ul>
+<p><a href="#top">Back to top</a></p></section>
+<!-- How to Order --><section id="how-to-order"><h2>How to Order</h2>
+<ol><li>Choose your product from the catalogue.</li><li>Contact TechZone with the product name and quantity.
+<ol type="a"><li>Call the shop using the telephone number below.</li><li>Send your name, delivery address, and selected product.</li><li>Confirm the order and preferred delivery method.</li></ol></li>
+<li>Receive confirmation and complete payment according to the shop's instructions.</li>
+</ol><p><a href="#top">Back to top</a></p></section>
+<!-- Shop footer --><footer>
+<hr>
+<p>TechZone, Rajshahi, Bangladesh</p><p>Phone:<a href="tel:+8801700000000">+880 1700-000000</a></p>
+<p>Email:<a href="mailto:techzone@example.com">techzone@example.com
+</a></p>
+<p>&copy; 2026 TechZone. All rights reserved.</p>
+</footer></body></html>
+\end{lstlisting}
+
+\textbf{Output}
+
+\begin{figure}[H]
+    \centering
+
+    % Row 1
+    \begin{subfigure}[t]{0.42\textwidth}
+        \centering
+        \IfFileExists{Techzone1.png}{
+            \includegraphics[
+                width=\textwidth,
+                height=0.38\textheight,
+                keepaspectratio
+            ]{Techzone1.png}
+        }{
+            \fbox{\parbox[c][5cm][c]{\textwidth}{
+                \centering
+                \textbf{Task 3 Output}
+            }}
+        }
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[t]{0.42\textwidth}
+        \centering
+        \IfFileExists{Techzone2.png}{
+            \includegraphics[
+                width=\textwidth,
+                height=0.38\textheight,
+                keepaspectratio
+            ]{Techzone2.png}
+        }{
+            \fbox{\parbox[c][5cm][c]{\textwidth}{
+                \centering
+                \textbf{Task 3 Output}
+            }}
+        }
+    \end{subfigure}
+
+    \vspace{0.5cm}
+
+    % Row 2
+    \begin{subfigure}[t]{0.42\textwidth}
+        \centering
+        \IfFileExists{Techzone3.png}{
+            \includegraphics[
+                width=\textwidth,
+                height=0.38\textheight,
+                keepaspectratio
+            ]{Techzone3.png}
+        }{
+            \fbox{\parbox[c][5cm][c]{\textwidth}{
+                \centering
+                \textbf{Task 3 Output}
+            }}
+        }
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[t]{0.42\textwidth}
+        \centering
+        \IfFileExists{Techzone4.png}{
+            \includegraphics[
+                width=\textwidth,
+                height=0.38\textheight,
+                keepaspectratio
+            ]{Techzone4.png}
+        }{
+            \fbox{\parbox[c][5cm][c]{\textwidth}{
+                \centering
+                \textbf{Task 3 Output}
+            }}
+        }
+    \end{subfigure}
+
+    \caption{Output of Task 3 TechZone product catalogue}
+    \label{fig:task3-output}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \IfFileExists{validation.png}{
+        \includegraphics[width=0.7\textwidth]{validation.png}
+    }{
+        \fbox{
+            \parbox[c][6cm][c]{0.85\textwidth}{
+                \centering
+                \textbf{HTML Validation Result}\\[8pt]
+                Insert the W3C validation screenshot here.
+            }
+        }
+    }
+    \caption{W3C validation result for Task 3}
+    \label{fig:validation}
+\end{figure}
+
+% ============================================================
+%                         DISCUSSION
+% ============================================================
+
+\subsection{Discussion}
+
+The experiment provided practical experience in developing webpages using HTML. The tasks covered a personal profile, a multi-page website, and a product catalogue using headings, lists, images, hyperlinks, relative paths, fragment links, and nested lists. The webpages were tested in a browser and validated using the W3C HTML validator. Proper file and resource organization was also practiced to ensure correct linking and image loading.
+
+\subsection{Conclusion}
+
+The experiment successfully demonstrated the use of essential HTML elements for creating and organizing webpages. The three tasks provided practical experience with webpage structure, navigation, resource management, and validation, while browser testing helped verify the completed pages.
+
+% ============================================================
+%                         REFERENCES
+% ============================================================
+
+\subsection{References}
+
+\begin{enumerate}
+    \item WHATWG, \textit{HTML Living Standard}, Web Hypertext Application Technology Working Group, 2026. [Online]. Available: \url{https://html.spec.whatwg.org/multipage/} [Accessed: 23-Nov-2026].
+    
+    \item MDN Contributors, \textit{HTML: HyperText Markup Language Documentation}, Mozilla Developer Network, 2026. [Online]. Available: \url{https://developer.mozilla.org/en-US/docs/Web/HTML} [Accessed: 23-Nov-2026].
+    
+    \item World Wide Web Consortium (W3C), \textit{Nu Html Checker — W3C Markup Validation Service}, 2026. [Online]. Available: \url{https://validator.w3.org/} [Accessed: 23-Nov-2026].
+    
+    \item J. Duckett, \textit{HTML and CSS: Design and Build Websites}, 1st ed. Indianapolis, IN, USA: John Wiley \& Sons, 2011.
+    
+    \item Department of Electronics and Telecommunication Engineering (ETE), \textit{CSE 3154: Web Programming Sessional — Experiment No. 02 Lab Manual}, Rajshahi University of Engineering \& Technology (RUET), Rajshahi, Bangladesh, 2026.
+\end{enumerate}
+
+\end{document}
