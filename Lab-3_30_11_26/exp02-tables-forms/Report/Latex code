@@ -1,1 +1,1540 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{times}
+\usepackage{graphicx}
+\usepackage{amssymb}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{soul}
+\usepackage{titlesec}
+\usepackage{listings}
+\usepackage{float}
+% ============================================================
+%                         HTML CODE STYLE
+% ============================================================
+\definecolor{codegreen}{rgb}{0,0.45,0}
+\definecolor{codegray}{rgb}{0.45,0.45,0.45}
+\definecolor{codeblue}{rgb}{0,0,0.7}
+\definecolor{backcolour}{rgb}{0.96,0.96,0.96}
 
+\lstdefinestyle{htmlstyle}{
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{codeblue},
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codeblue},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false,
+    breaklines=true,
+    captionpos=b,
+    keepspaces=true,
+    numbers=left,
+    numbersep=8pt,
+    showspaces=false,
+    showstringspaces=false,
+    showtabs=false,
+    tabsize=2,
+    frame=single,
+    rulecolor=\color{black},
+    xleftmargin=2em,
+    framexleftmargin=2em
+}
+
+\lstset{style=htmlstyle}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+
+\begin{document}
+
+% ============================================================
+%                         COVER PAGE
+% ============================================================
+
+\begin{center}
+    {\itshape\small Heaven's Light is Our Guide}\\[10pt]
+    \vspace{\baselineskip}
+    {\Large\bfseries Rajshahi University of Engineering \& Technology}\\[2pt]
+    {\bfseries Department of Electronics \& Telecommunication Engineering}
+
+    \vspace{10pt}
+    \vspace{\baselineskip}
+
+    % ---------- LOGO SLOT ----------
+    \includegraphics[width=0.22\textwidth]{ruet_logo.png}
+
+    \vspace{4pt}
+    \vspace{\baselineskip}
+
+    {\Large\bfseries CSE 3154: Web Programming}\\[-2pt]
+    \rule{\textwidth}{1.2pt}\\[6pt]
+
+    \vspace{\baselineskip}
+
+    {\Large\bfseries Experiment No. 03 }\\[-2pt]
+
+    \vspace{6pt}
+\end{center}
+
+\begin{center}
+    \begin{minipage}{0.92\textwidth}
+        \centering
+        {\large\bfseries Experiment Name:}Design and Development of HTML Tables and Forms Using HTML5.
+        \vspace{\baselineskip}
+    \end{minipage}
+
+    \vspace{\baselineskip}
+    \vspace{2pt}
+    \rule{\textwidth}{1.2pt}
+\end{center}
+
+\vspace{6pt}
+
+\noindent
+\begin{tabularx}{\textwidth}{@{}X r@{}}
+    {\bfseries Submitted by:} & {\bfseries Submitted to:} \\[10pt]
+    MST. TAPOSHI RABEYA & Md. Rakibul Islam \\
+    Roll: 2304014 & Lecturer \\
+    Session: 2023-24 & Dept. of ETE, RUET \\
+\end{tabularx}
+
+\vspace{10pt}
+\vspace{\baselineskip}
+
+\begin{center}
+    {\bfseries Date of Experiment: \quad 30\quad / 11\quad / \quad 2026}\\
+    {\bfseries Date of Submission: \quad 07 \quad / 12\quad / \quad 2026}
+\end{center}
+
+\vspace{-2pt}
+\noindent\rule{\textwidth}{1.2pt}
+
+\vspace{8pt}
+
+\noindent
+\begin{tabularx}{\textwidth}{@{}X X X@{}}
+    \textbf{\underline{Report}} &
+    \centering\textbf{(Teacher's section)} &
+    \textbf{\underline{Viva}} \\[4pt]
+
+    $\square$\hspace{6pt}Excellent & &
+    $\square$\hspace{6pt}Excellent \\[3pt]
+
+    $\square$\hspace{6pt}Very Good & &
+    $\square$\hspace{6pt}Very Good \\[3pt]
+
+    $\square$\hspace{6pt}Good &
+    \centering\rule{4cm}{0.4pt} &
+    $\square$\hspace{6pt}Good \\[3pt]
+
+    $\square$\hspace{6pt}Average & &
+    $\square$\hspace{6pt}Average \\[3pt]
+
+    $\square$\hspace{6pt}Poor &
+    \centering Signature &
+    $\square$\hspace{6pt}Poor \\
+\end{tabularx}
+
+% ============================================================
+%                    MAIN REPORT - PAGE 2
+% ============================================================
+
+\newpage
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.3em}
+\linespread{1.1}\selectfont
+
+\titlespacing*{\section}{0pt}{1.2em}{0.5em}
+\titlespacing*{\subsection}{0pt}{0.8em}{0.3em}
+\titlespacing*{\subsubsection}{0pt}{0.6em}{0.2em}
+
+\renewcommand{\thesubsection}{\arabic{subsection}}
+\renewcommand{\thesubsubsection}{\thesubsection.\arabic{subsubsection}}
+\renewcommand{\thefigure}{\arabic{figure}}
+
+\textbf{Experiment No:03}
+
+\textbf{Experiment Name:} Design and Development of HTML Tables and Forms Using HTML5.
+
+% ============================================================
+%                         OBJECTIVES
+% ============================================================
+
+\subsection{Objectives}
+
+The objectives of this experiment are:
+
+\begin{itemize}
+    \item To create structured HTML tables for presenting class routines and other organized information.
+    \item To apply table attributes such as \texttt{rowspan} and \texttt{colspan} for merging cells.
+    \item To develop HTML forms using different input types, selection lists, checkboxes, and radio buttons.
+    \item To organize form elements using fieldsets, legends, labels, and appropriate validation attributes.
+    \item To combine HTML tables and forms to develop practical applications such as course registration and hall seat applications.
+\end{itemize}
+
+% ============================================================
+%                           THEORY
+% ============================================================
+
+\subsection{Theory}
+
+\subsubsection*{HTML}
+
+HTML (HyperText Markup Language) provides the basic structure for creating webpages. 
+HTML5 includes various elements for organizing information in tabular form and 
+collecting user input through forms. In this experiment, different HTML table 
+and form elements were used to develop three practical webpages.
+
+\textbf{HTML Tables:}
+Tables are used to represent structured data in rows and columns. The 
+\texttt{<table>} element defines a table, while \texttt{<tr>}, 
+\texttt{<th>} and \texttt{<td>} define table rows, header cells and data 
+cells, respectively. The \texttt{rowspan} and \texttt{colspan} attributes 
+allow multiple cells to be merged vertically and horizontally. Elements 
+such as \texttt{<thead>}, \texttt{<tbody>}, \texttt{<tfoot>} and 
+\texttt{<caption>} help organize and describe table contents.
+
+\textbf{HTML Forms:}
+Forms are used to collect information from users. The \texttt{<form>} 
+element contains different controls such as text fields, email fields, 
+number fields, date pickers, file inputs, radio buttons, checkboxes and 
+selection lists. The \texttt{action} attribute specifies the destination 
+for submitted data, while the \texttt{method} attribute determines how 
+the data is sent. The GET method appends form data to the URL, whereas 
+POST sends it in the request body and is more appropriate for sensitive 
+information and file uploads.
+
+\textbf{Form Organization and Validation:}
+The \texttt{<fieldset>} and \texttt{<legend>} elements group related 
+form controls under specific headings. The \texttt{<label>} element 
+provides descriptions for input fields and improves accessibility. 
+HTML5 validation attributes such as \texttt{required}, \texttt{pattern}, 
+\texttt{min}, \texttt{max}, \texttt{minlength}, \texttt{maxlength} 
+and \texttt{step} help restrict invalid or incomplete user input 
+without requiring JavaScript.
+
+By combining these elements, structured webpages can be developed 
+for practical purposes such as displaying academic routines, registering 
+semester courses and submitting hall seat applications.
+
+% ============================================================
+%                     PROBLEM STATEMENT
+% ============================================================
+
+\subsection{Problem Statement}
+
+\subsubsection*{Task 1}
+
+Semester Class Routine with Merged Cells — Create an HTML table representing the semester class routine using rowspan and colspan for merged cells.
+
+\subsubsection*{Task 2}
+
+RUET Course Registration Form — Develop a course registration form containing student information and a table of available courses with selection options.
+
+\subsubsection*{Task 3}
+
+Hall Seat Application Form Combining a Form and a Table — Create a hall seat application form with applicant details, permanent address, academic results, and hall preferences.
+
+% ============================================================
+%                         TASK 1
+% ============================================================
+
+\subsubsection{Task 1}
+
+\textbf{Source Code}
+\begin{lstlisting}[style=htmlstyle, caption={Task 1: Personal Profile Page}]
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Class Routine – ODD Semester (23 Series)</title>
+</head>
+
+<body>
+<center>
+<h1>Rajshahi University of Engineering & Technology</h1>
+<h2>Department of Electronics & Telecommunication Engineering</h2>
+<p>
+        <b>Name:</b> Taposhi Rabeya<br>
+        <b>Roll:</b> 2304014
+    </p>
+<h3>Class Routine – ODD Semester (23 Series)</h3>
+</center>
+<center>
+<table border="1" cellspacing="0">
+    <colgroup>
+    <col width="7%">
+    <col width="9%">
+    <col width="9%">
+    <col width="9%">
+    <col width="7%">
+    <col width="9%">
+    <col width="9%">
+    <col width="9%">
+    <col width="7%">
+    <col width="9%">
+    <col width="9%">
+    <col width="9%">
+</colgroup>
+
+<tr>
+    <th>DAY</th>
+    <th>1st<br>8:00 – 8:50</th>
+    <th>2nd<br>8:50 – 9:40</th>
+    <th>3rd<br>9:40 – 10:30</th>
+    <th>Break<br>10:30 – 10:50</th>
+    <th>4th<br>10:50 – 11:40</th>
+    <th>5th<br>11:40 – 12:30</th>
+    <th>6th<br>12:30 – 1:20</th>
+    <th>Break<br>1:20 – 2:30</th>
+    <th>7th<br>2:30 – 3:20</th>
+    <th>8th<br>3:20 – 4:10</th>
+    <th>9th<br>4:10 – 5:00</th>
+</tr>
+
+<tr>
+    <th>SATURDAY</th>
+
+    <td colspan="3" align="center">
+        <b>Communication Lab<br>ETE 3112</b><br>
+        Sharaf Tasnim
+    </td>
+    <td rowspan="5"></td>
+
+    <td align="center">
+        <b>ETE 3115 (Numerical Methods in Engineering)</b><br>
+        R301<br>
+        Hasan Sarker
+    </td>
+
+    <td align="center">
+        <b>ETE 3117 (Control System)</b><br>
+        R301<br>
+        Farzana Akter
+    </td>
+
+    <td align="center">
+        <b>ETE 3113 (Microwave Engineering)</b><br>
+        R301<br>
+        Dr. Md. Yeakub Ali / Sharaf Tasnim
+    </td>
+    
+    <td rowspan="5"></td>
+
+    <td colspan="3" align="center">
+        <b>Antenna Lab<br>ETE 3114</b><br>
+        Dr. Md. Yeakub Ali
+    </td>
+</tr>
+
+<tr>
+    <th>SUNDAY</th>
+
+   <td align="center">
+        <b>ETE 3113 (Microwave Engineering)</b><br>
+        R302<br>
+        Dr. Md. Yeakub Ali / Sharaf Tasnim
+    </td>
+
+    <td align="center">
+        <b>EEE 3153 (Power System)</b><br>
+        R302<br>
+        Md. Mahmudul Hasan
+    </td>
+
+    <td align="center">
+        <b>ETE 3111 (Digital Communication)</b><br>
+        R302<br>
+        Sharaf Tasnim
+    </td>
+
+    <td colspan="3" align="center">
+        <b>Computer Lab / DSP Lab<br>ETE 3116 / ETE 3118</b><br>
+        Hasan Sarker / Farzana Akter
+    </td>
+
+    <td colspan="3" align="center"></td>
+    
+</tr>
+
+<tr>
+    <th>MONDAY</th>
+
+    <td colspan="3" align="center"></td>
+
+    <td align="center">
+        <b>ETE 3111 (Digital Communication)</b><br>
+        R302<br>
+        Sharaf Tasnim
+    </td>
+
+    <td align="center">
+        <b>ETE 3115 (Numerical Methods in Engineering)</b><br>
+        R302<br>
+        Hasan Sarker
+    </td>
+
+    <td align="center">
+        <b>EEE 3153 (Power System)</b><br>
+        R302<br>
+        Md. Mahmudul Hasan
+    </td>
+
+    <td colspan="3" align="center">
+        <b>Computer Lab<br>CSE 3154<br>(Web Programming)</b><br>
+        Md. Rakibul Islam
+    </td>
+</tr>
+
+<tr>
+    <th>TUESDAY</th>
+
+    <td colspan="3" align="center"></td>
+
+    <td align="center">
+        <b>ETE 3115 (Numerical Methods in Engineering)</b><br>
+        R304<br>
+        Hasan Sarker
+    </td>
+
+    <td align="center">
+        <b>ETE 3111 (Digital Communication)</b><br>
+        R304<br>
+        Sharaf Tasnim
+    </td>
+
+    <td align="center">
+        <b>ETE 3117 (Control System)</b><br>
+        R304<br>
+        Farzana Akter
+    </td>
+
+    <td colspan="3" align="center"></td>
+</tr>
+
+<tr>
+    <th>WEDNESDAY</th>
+
+    <td colspan="3" align="center">
+        <b>DSP Lab<br>EEE 3154</b><br>
+        Md. Mahmudul Hasan
+    </td>
+
+    <td align="center">
+        <b>ETE 3117 (Control System)</b><br>
+        R303<br>
+        Farzana Akter
+    </td>
+
+    <td align="center">
+        <b>EEE 3153 (Power System)</b><br>
+        R303<br>
+        Md. Mahmudul Hasan
+    </td>
+
+    <td align="center">
+        <b>ETE 3113 (Microwave Engineering)</b><br>
+        R303<br>
+        Dr. Md. Yeakub Ali / Sharaf Tasnim
+    </td>
+
+    <td colspan="3" align="center"></td>
+</tr>
+<tfoot>
+            <tr>
+                <td colspan="12" align="center">
+                    <b>Room Information:</b>
+                    R301, R302, R303, R304 — Theory Classes |
+                    Communication Lab, Antenna Lab, Computer Lab, DSP Lab — Department Laboratories
+                </td>
+            </tr>
+        </tfoot>
+</table>
+
+ <br>
+
+    <p>
+        <b>Note:</b> This routine represents the regular class schedule for the ODD semester.
+    </p>
+
+</center>
+</body>
+</html>
+\end{lstlisting}
+
+\textbf{Output}
+\begin{figure}[H]
+    \centering
+    \IfFileExists{Routine.png}{
+        \includegraphics[width=0.5\textwidth]{Routine.png}
+    }{
+        \fbox{
+            \parbox[c][7cm][c]{0.85\textwidth}{
+                \centering
+                \textbf{Task 1 Output}\\[8pt]
+                Insert the screenshot of the Task 1 webpage here.
+            }
+        }
+    }
+    \caption{Output of Task 1 personal profile webpage}
+    \label{fig:task1-output}
+\end{figure}
+
+% ============================================================
+%                         TASK 2
+% ============================================================
+
+\subsubsection{Task 2}
+
+\textbf{Source Code}
+
+Task 2 consists of two HTML pages. The source code of the Course Registration, and Course Registration confirmation pages are given below.
+
+\begin{lstlisting}[style=htmlstyle, caption={Task 2: Course-Registration.html}]
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>RUET Course Registration Form</title>
+
+    <style>
+        body {
+            font-family: "Times New Roman", serif;
+            margin: 30px;
+            color: black;
+        }
+
+        h1, h2, h3 {
+            text-align: center;
+        }
+
+        fieldset {
+            margin-top: 25px;
+            padding: 15px;
+        }
+
+        legend {
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        label {
+            display: inline-block;
+            margin: 8px 0;
+        }
+
+        input, select {
+            font-family: inherit;
+            font-size: 16px;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"] {
+            width: 250px;
+            padding: 5px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        caption {
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        th, td {
+            border: 1px solid black;
+            padding: 9px;
+            font-size: 16px;
+        }
+
+        th {
+            text-align: center;
+        }
+
+        td.center {
+            text-align: center;
+        }
+
+        tfoot td {
+            font-weight: bold;
+            text-align: right;
+        }
+
+        .buttons {
+            text-align: center;
+            margin-top: 25px;
+        }
+
+        button {
+            font-size: 16px;
+            padding: 7px 20px;
+            margin: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>Rajshahi University of Engineering &amp; Technology</h1>
+
+<h2>
+    Department of Electronics &amp; Telecommunication Engineering
+</h2>
+
+<h3>Course Registration Form</h3>
+
+
+<form action="course-confirm.html" method="get">
+
+
+<!-- Student Information -->
+
+<fieldset>
+
+<legend>Student Information</legend>
+
+<label for="name">
+    Full Name:
+</label>
+<br>
+
+<input
+    type="text"
+    id="name"
+    name="name"
+    minlength="3"
+    required
+>
+
+<br>
+
+
+<label for="roll">
+    Roll:
+</label>
+<br>
+
+<input
+    type="text"
+    id="roll"
+    name="roll"
+    pattern="[0-9]{7}"
+    title="Roll number must contain exactly 7 digits."
+    required
+>
+
+<br>
+
+
+<label for="email">
+    Email:
+</label>
+<br>
+
+<input
+    type="email"
+    id="email"
+    name="email"
+    required
+>
+
+<br>
+
+
+<label for="mobile">
+    Mobile Number:
+</label>
+<br>
+
+<input
+    type="tel"
+    id="mobile"
+    name="mobile"
+    pattern="01[0-9]{9}"
+    title="Mobile number must be 11 digits and start with 01."
+    required
+>
+
+<br>
+
+
+<label for="session">
+    Academic Session:
+</label>
+<br>
+
+<select id="session" name="session" required>
+
+    <option value="">-- Select Session --</option>
+    <option value="2023-2024">2023-2024</option>
+    <option value="2024-2025">2024-2025</option>
+    <option value="2025-2026">2025-2026</option>
+
+</select>
+
+<br>
+
+
+<label>
+    Registration Type:
+</label>
+<br>
+
+<input
+    type="radio"
+    id="regular"
+    name="registration_type"
+    value="Regular"
+    required
+>
+
+<label for="regular">Regular</label>
+
+
+<input
+    type="radio"
+    id="backlog"
+    name="registration_type"
+    value="Backlog/Improvement"
+>
+
+<label for="backlog">Backlog/Improvement</label>
+
+</fieldset>
+
+
+<!-- Course Selection -->
+
+<fieldset>
+
+<legend>Course Selection</legend>
+
+<table>
+
+<caption>
+    Courses to be Registered in This Semester
+</caption>
+
+<thead>
+
+<tr>
+    <th>Select</th>
+    <th>Course Code</th>
+    <th>Course Title</th>
+    <th>Type</th>
+    <th>Credit</th>
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr>
+
+    <td class="center">
+        <input
+            type="checkbox"
+            id="c3111"
+            name="course"
+            value="ETE3111"
+        >
+    </td>
+
+    <td>
+        <label for="c3111">ETE 3111</label>
+    </td>
+
+    <td>Digital Communication</td>
+
+    <td rowspan="5" class="center">
+        Theory
+    </td>
+
+    <td class="center">3.00</td>
+
+</tr>
+
+
+<tr>
+
+    <td class="center">
+        <input
+            type="checkbox"
+            id="c3113"
+            name="course"
+            value="ETE3113"
+        >
+    </td>
+
+    <td>
+        <label for="c3113">ETE 3113</label>
+    </td>
+
+    <td>Microwave Engineering</td>
+
+    <td class="center">3.00</td>
+
+</tr>
+
+
+<tr>
+
+    <td class="center">
+        <input
+            type="checkbox"
+            id="c3115"
+            name="course"
+            value="ETE3115"
+        >
+    </td>
+
+    <td>
+        <label for="c3115">ETE 3115</label>
+    </td>
+
+    <td>Numerical Methods in Engineering</td>
+
+    <td class="center">3.00</td>
+
+</tr>
+
+
+<tr>
+
+    <td class="center">
+        <input
+            type="checkbox"
+            id="c3117"
+            name="course"
+            value="ETE3117"
+        >
+    </td>
+
+    <td>
+        <label for="c3117">ETE 3117</label>
+    </td>
+
+    <td>Control System</td>
+
+    <td class="center">3.00</td>
+
+</tr>
+
+
+<tr>
+
+    <td class="center">
+        <input
+            type="checkbox"
+            id="c3153"
+            name="course"
+            value="EEE3153"
+        >
+    </td>
+
+    <td>
+        <label for="c3153">EEE 3153</label>
+    </td>
+
+    <td>Power System</td>
+
+    <td class="center">3.00</td>
+
+</tr>
+
+
+<tr>
+
+    <td class="center">
+        <input
+            type="checkbox"
+            id="c3112"
+            name="course"
+            value="ETE3112"
+        >
+    </td>
+
+    <td>
+        <label for="c3112">ETE 3112</label>
+    </td>
+
+    <td>Sessional Based on ETE 3111</td>
+
+    <td rowspan="6" class="center">
+        Sessional
+    </td>
+
+    <td class="center">0.75</td>
+
+</tr>
+
+
+<tr>
+
+    <td class="center">
+        <input
+            type="checkbox"
+            id="c3114"
+            name="course"
+            value="ETE3114"
+        >
+    </td>
+
+    <td>
+        <label for="c3114">ETE 3114</label>
+    </td>
+
+    <td>Sessional Based on ETE 3113</td>
+
+    <td class="center">0.75</td>
+
+</tr>
+
+
+<tr>
+
+    <td class="center">
+        <input
+            type="checkbox"
+            id="c3116"
+            name="course"
+            value="ETE3116"
+        >
+    </td>
+
+    <td>
+        <label for="c3116">ETE 3116</label>
+    </td>
+
+    <td>Sessional Based on ETE 3115</td>
+
+    <td class="center">0.75</td>
+
+</tr>
+
+
+<tr>
+
+    <td class="center">
+        <input
+            type="checkbox"
+            id="c3118"
+            name="course"
+            value="ETE3118"
+        >
+    </td>
+
+    <td>
+        <label for="c3118">ETE 3118</label>
+    </td>
+
+    <td>Sessional Based on ETE 3117</td>
+
+    <td class="center">0.75</td>
+
+</tr>
+
+
+<tr>
+
+    <td class="center">
+        <input
+            type="checkbox"
+            id="c3154"
+            name="course"
+            value="EEE3154"
+        >
+    </td>
+
+    <td>
+        <label for="c3154">EEE 3154</label>
+    </td>
+
+    <td>Sessional Based on EEE 3153</td>
+
+    <td class="center">0.75</td>
+
+</tr>
+
+<tr>
+
+    <td class="center">
+        <input
+            type="checkbox"
+            id="c3154"
+            name="course"
+            value="CSE3154"
+        >
+    </td>
+
+    <td>
+        <label for="c3154">CSE 3154</label>
+    </td>
+
+    <td>Web Programming</td>
+    <td class="center">1.5</td>
+
+    
+
+</tr>
+
+</tbody>
+
+
+<tfoot>
+
+<tr>
+
+    <td colspan="4">
+        Maximum Credit
+    </td>
+
+    <td class="center">
+        20.25
+    </td>
+
+</tr>
+
+</tfoot>
+
+</table>
+
+</fieldset>
+
+
+<div class="buttons">
+
+    <button type="submit">
+        Submit Registration
+    </button>
+
+    <button type="reset">
+        Reset
+    </button>
+
+</div>
+
+</form>
+
+</body>
+</html>
+\end{lstlisting}
+
+\begin{lstlisting}[style=htmlstyle, caption={Task 2: Course-Registration-Confirm.html}]
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Course Registration Confirmation</title>
+</head>
+
+<body>
+
+<center>
+
+<h1>Course Registration Received</h1>
+
+<p>
+    Your course registration form has been successfully submitted.
+</p>
+
+<p>
+    <a href="course-registration.html">
+        Return to Course Registration Form
+    </a>
+</p>
+
+</center>
+
+</body>
+
+</html>
+\end{lstlisting}
+
+\textbf{Output}
+\begin{figure}[H]
+    \centering
+    \IfFileExists{CourseReg.png}{
+        \includegraphics[width=0.6\textwidth]{CourseReg.png}
+    }{
+        \fbox{
+            \parbox[c][6cm][c]{0.85\textwidth}{
+                \centering
+                \textbf{Task 2 Home Page Output}\\[8pt]
+                Insert the screenshot of the Home page here.
+            }
+        }
+    }
+    \caption{Output of Task 2 Home page}
+    \label{fig:task2-Course Registration Form}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \IfFileExists{CourseConfirm.png}{
+        \includegraphics[width=0.9\textwidth]{CourseConfirm.png}
+    }{
+        \fbox{
+            \parbox[c][6cm][c]{0.85\textwidth}{
+                \centering
+                \textbf{Task 2 Contact Page Output}\\[8pt]
+                Insert the screenshot of the Contact page here.
+            }
+        }
+    }
+    \caption{Output of Task 2 Contact page}
+    \label{fig:task2-Course Registration Confirmation}
+\end{figure}
+
+% ============================================================
+%                         TASK 3
+% ============================================================
+
+\subsubsection{Task 3}
+
+\textbf{Source Code}
+Task 3 consists of two HTML pages. The source code of the Hall seat application, and Application confirmation pages are given below.
+
+\begin{lstlisting}[style=htmlstyle, caption={Task 3: hall seat application.html}]
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Hall Seat Application Form</title>
+</head>
+
+<body>
+
+<center>
+
+<h1>Rajshahi University of Engineering & Technology</h1>
+<h2>Hall Seat Application Form</h2>
+
+<!--
+A real hall application should use POST instead of GET because
+personal information should not appear in the URL or browser history.
+-->
+
+<form action="application-confirm.html" method="get">
+
+<!-- A. Applicant Details -->
+<fieldset>
+
+<legend>A. Applicant Details</legend>
+
+<label for="name">Full Name:</label>
+<input type="text" id="name" name="name" minlength="3" required>
+<br><br>
+
+<label for="roll">Roll:</label>
+<input type="text" id="roll" name="roll"
+       pattern="[0-9]{7}"
+       title="Enter a 7-digit roll number"
+       required>
+<br><br>
+
+<label for="department">Department:</label>
+
+<select id="department" name="department" required>
+    <option value="">-- Select Department --</option>
+    <option value="ETE">Electronics & Telecommunication Engineering</option>
+    <option value="CSE">Computer Science & Engineering</option>
+    <option value="EEE">Electrical & Electronic Engineering</option>
+    <option value="CE">Civil Engineering</option>
+    <option value="ME">Mechanical Engineering</option>
+    <option value="IPE">Industrial & Production Engineering</option>
+    <option value="Arch">Architecture</option>
+</select>
+
+<br><br>
+
+<label for="dob">Date of Birth:</label>
+<input type="date" id="dob" name="dob"
+       min="1995-01-01"
+       max="2010-12-31"
+       required>
+
+<br><br>
+
+<label for="mobile">Mobile Number:</label>
+<input type="tel" id="mobile" name="mobile"
+       pattern="01[0-9]{9}"
+       title="Enter an 11-digit mobile number starting with 01"
+       required>
+
+<br><br>
+
+<label for="photo">Photo:</label>
+<input type="file" id="photo" name="photo"
+       accept=".jpg,.jpeg,.png"
+       required>
+
+</fieldset>
+
+
+<!-- B. Permanent Address -->
+<fieldset>
+
+<legend>B. Permanent Address</legend>
+
+<label for="division">Division:</label>
+
+<select id="division" name="division" required>
+
+    <option value="">-- Select Division --</option>
+    <option value="Barishal">Barishal</option>
+    <option value="Chattogram">Chattogram</option>
+    <option value="Dhaka">Dhaka</option>
+    <option value="Khulna">Khulna</option>
+    <option value="Mymensingh">Mymensingh</option>
+    <option value="Rajshahi">Rajshahi</option>
+    <option value="Rangpur">Rangpur</option>
+    <option value="Sylhet">Sylhet</option>
+
+</select>
+
+<br><br>
+
+<label for="address">Permanent Address:</label>
+<br>
+
+<textarea id="address" name="address"
+          rows="5" cols="50"
+          maxlength="250"
+          required></textarea>
+
+<br><br>
+
+<label for="distance">Distance from RUET (km):</label>
+
+<input type="number" id="distance" name="distance"
+       min="0" max="1000"
+       required>
+
+</fieldset>
+
+
+<!-- C. Academic Results -->
+<fieldset>
+
+<legend>C. Academic Results</legend>
+
+<table border="1">
+
+<caption>Academic Results</caption>
+
+<thead>
+<tr>
+    <th>Examination</th>
+    <th>Board/Institution</th>
+    <th>Passing Year</th>
+    <th>GPA/CGPA</th>
+</tr>
+</thead>
+
+<tbody>
+
+<tr>
+
+    <td>SSC</td>
+
+    <td>
+        <input type="text"
+               name="ssc_board"
+               aria-label="SSC Board or Institution"
+               required>
+    </td>
+
+    <td>
+        <input type="number"
+               name="ssc_year"
+               aria-label="SSC Passing Year"
+               min="2000"
+               max="2030"
+               required>
+    </td>
+
+    <td>
+        <input type="number"
+               name="ssc_gpa"
+               aria-label="SSC GPA"
+               min="0"
+               max="5"
+               step="0.01"
+               required>
+    </td>
+
+</tr>
+
+
+<tr>
+
+    <td>HSC</td>
+
+    <td>
+        <input type="text"
+               name="hsc_board"
+               aria-label="HSC Board or Institution"
+               required>
+    </td>
+
+    <td>
+        <input type="number"
+               name="hsc_year"
+               aria-label="HSC Passing Year"
+               min="2000"
+               max="2030"
+               required>
+    </td>
+
+    <td>
+        <input type="number"
+               name="hsc_gpa"
+               aria-label="HSC GPA"
+               min="0"
+               max="5"
+               step="0.01"
+               required>
+    </td>
+
+</tr>
+
+
+<tr>
+
+    <td>B.Sc. (so far)</td>
+
+    <td>
+        <input type="text"
+               name="bsc_institution"
+               aria-label="B.Sc. Institution"
+               required>
+    </td>
+
+    <td>
+        <input type="number"
+               name="bsc_year"
+               aria-label="B.Sc. Passing Year"
+               min="2000"
+               max="2030"
+               required>
+    </td>
+
+    <td>
+        <input type="number"
+               name="bsc_cgpa"
+               aria-label="B.Sc. CGPA"
+               min="0"
+               max="4"
+               step="0.01"
+               required>
+    </td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+</fieldset>
+
+
+<!-- D. Hall Preference -->
+<fieldset>
+
+<legend>D. Hall Preference</legend>
+
+<p><b>Preferred Hall:</b></p>
+
+<input type="radio" id="hall1" name="hall"
+       value="Shahid Shahidul Islam Hall" required>
+<label for="hall1">Shahid Shahidul Islam Hall</label>
+<br>
+
+<input type="radio" id="hall2" name="hall"
+       value="Shahid Abdul Hamid Hall">
+<label for="hall2">Shahid Abdul Hamid Hall</label>
+<br>
+
+<input type="radio" id="hall3" name="hall"
+       value="Shahid Ziaur Rahman Hall">
+<label for="hall3">Shahid Ziaur Rahman Hall</label>
+<br>
+
+<input type="radio" id="hall4" name="hall"
+       value="Shahid Lt. Selim Hall">
+<label for="hall4">Shahid Lt. Selim Hall</label>
+
+
+<p><b>Facilities Needed:</b></p>
+
+<input type="checkbox" id="bed" name="facility" value="Bed">
+<label for="bed">Bed</label>
+<br>
+
+<input type="checkbox" id="table" name="facility" value="Study Table">
+<label for="table">Study Table</label>
+<br>
+
+<input type="checkbox" id="internet" name="facility" value="Internet">
+<label for="internet">Internet</label>
+<br>
+
+<input type="checkbox" id="locker" name="facility" value="Locker">
+<label for="locker">Locker</label>
+
+<br><br>
+
+<label for="movein">Preferred Move-in Date:</label>
+
+<input type="date" id="movein" name="movein" required>
+
+<br><br>
+
+<label for="reason">Reason for Applying:</label>
+<br>
+
+<textarea id="reason" name="reason"
+          rows="5" cols="50"
+          minlength="20"
+          required></textarea>
+
+</fieldset>
+
+
+<!-- Hidden input -->
+<input type="hidden" name="form_version" value="1.0">
+
+<br>
+
+<!-- Required declaration -->
+<input type="checkbox" id="declaration"
+       name="declaration"
+       required>
+
+<label for="declaration">
+    I declare that the information provided above is correct.
+</label>
+
+<br><br>
+
+<input type="submit" value="Submit Application">
+
+<input type="reset" value="Clear">
+
+</form>
+
+</center>
+
+</body>
+</html>
+\end{lstlisting}
+
+\begin{lstlisting}[style=htmlstyle, caption={Task 3: hall seat application Submission Confirmation.html}]
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Application Confirmation</title>
+</head>
+
+<body>
+
+<center>
+
+<h1>Application Submitted Successfully</h1>
+
+<p>
+    Your hall seat application has been submitted successfully.
+</p>
+
+<p>
+    <a href="hall-seat-application.html">
+        Back to Hall Seat Application
+    </a>
+</p>
+
+</center>
+
+</body>
+</html>
+\end{lstlisting}
+
+\textbf{Output}
+
+\begin{figure}[H]
+    \centering
+    \IfFileExists{Hall.png}{
+        \includegraphics[width=0.6\textwidth]{Hall.png}
+    }{
+        \fbox{
+            \parbox[c][6cm][c]{0.85\textwidth}{
+                \centering
+                \textbf{Task 3 Hall Page Output}\\[8pt]
+                Insert the screenshot of the Home page here.
+            }
+        }
+    }
+    \caption{Output of Task 3 Hall Seat Allocation}
+    \label{fig:task3-Hall Seat Allocation Form}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \IfFileExists{Hallcon.png}{
+        \includegraphics[width=0.9\textwidth]{Hallcon.png}
+    }{
+        \fbox{
+            \parbox[c][6cm][c]{0.85\textwidth}{
+                \centering
+                \textbf{Task 3 Hallcon Output}\\[8pt]
+                Insert the screenshot of the Contact page here.
+            }
+        }
+    }
+    \caption{Output of Task 3 Hall confirm}
+    \label{fig:task3-Hall allocation Confirmation}
+\end{figure}
+
+% ============================================================
+%                         DISCUSSION
+% ============================================================
+
+\subsection{Discussion}
+
+The experiment involved developing three webpages using HTML tables and forms. The tasks covered merged table cells, course selection, form controls, and input validation. All three webpages were tested in a browser to check their structure and functionality.
+
+\subsection{Conclusion}
+
+The experiment provided practical experience in using HTML5 tables and forms. It improved understanding of table cell merging, form organization, and input validation through different HTML attributes.
+
+% ============================================================
+%                         REFERENCES
+% ============================================================
+
+\subsection{References}
+
+\begin{enumerate}
+    \setlength{\itemsep}{0pt}
+    \setlength{\parskip}{0pt}
+    \setlength{\parsep}{0pt}
+
+    \item W3Schools, ``HTML Tutorial.'' 
+    \url{https://www.w3schools.com/html/}
+
+    \item W3Schools, ``HTML Forms.'' 
+    \url{https://www.w3schools.com/html/html_forms.asp}
+
+    \item W3Schools, ``HTML Tables.'' 
+    \url{https://www.w3schools.com/html/html_tables.asp}
+\end{enumerate}
+
+\end{document}
+```
